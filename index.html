@@ -1,0 +1,1327 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ANDERSON TENORIO | Supervisor</title>
+
+    <meta name="description" content="Portfólio profissional de Anderson Tenorio. Supervisor, engenheiro mecânico, com atuação na área metalúrgica e utilização de Excel e Power BI para análise e organização de dados.">
+
+    <meta name="author" content="Anderson Tenorio">
+    <meta name="theme-color" content="#0b1120">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="ANDERSON TENORIO | Supervisor">
+    <meta property="og:description" content="Conheça meu portfólio profissional, projetos e habilidades em Excel, Power BI e Engenharia Mecânica.">
+    <meta property="og:image" content="https://SEU-PROJETO.vercel.app/img/perfil.jpg">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* =====================================
+           VARIÁVEIS E CONFIGURAÇÕES GERAIS
+        ===================================== */
+
+        :root {
+            --primary: #2563EB;
+            --secondary: #0EA5E9;
+            --primary-light: #60A5FA;
+
+            --bg: #0B1120;
+            --bg-secondary: #111C30;
+            --card: #152238;
+            --card-hover: #1A2B45;
+
+            --text: #F1F5F9;
+            --text-secondary: #B6C3D5;
+            --muted: #94A3B8;
+
+            --border: rgba(148, 163, 184, 0.16);
+
+            --header-bg: rgba(11, 17, 32, 0.88);
+
+            --shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
+
+            --radius: 20px;
+        }
+
+        [data-theme="light"] {
+            --bg: #F4F7FC;
+            --bg-secondary: #EAF0FA;
+            --card: #FFFFFF;
+            --card-hover: #F0F6FF;
+
+            --text: #172033;
+            --text-secondary: #334155;
+            --muted: #64748B;
+
+            --border: rgba(37, 99, 235, 0.15);
+
+            --header-bg: rgba(244, 247, 252, 0.92);
+
+            --shadow: 0 12px 35px rgba(30, 64, 120, 0.09);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.25;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid var(--secondary);
+            outline-offset: 4px;
+            border-radius: 6px;
+        }
+
+        .container {
+            width: min(1120px, 90%);
+            margin: 0 auto;
+        }
+
+        .section {
+            padding: 95px 0;
+        }
+
+        .section:nth-of-type(even) {
+            background: var(--bg-secondary);
+        }
+
+        .section-heading {
+            margin-bottom: 45px;
+            text-align: center;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 700;
+            display: inline-block;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-heading h2::after {
+            content: "";
+            position: absolute;
+            width: 65px;
+            height: 4px;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 10px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .section-heading p {
+            margin-top: 16px;
+            color: var(--text-secondary);
+        }
+
+        /* =====================================
+           MENU
+        ===================================== */
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--header-bg);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar {
+            min-height: 76px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .icon-button {
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+            border-radius: 12px;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            transition: 0.2s;
+        }
+
+        .icon-button:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .menu-toggle {
+            display: none;
+        }
+
+        /* =====================================
+           HERO
+        ===================================== */
+
+        .hero {
+            min-height: 720px;
+            padding: 150px 0 100px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse at 85% 25%, rgba(14, 165, 233, 0.13), transparent 35%),
+                radial-gradient(ellipse at 15% 75%, rgba(37, 99, 235, 0.14), transparent 40%),
+                var(--bg);
+        }
+
+        .hero-content {
+            max-width: 850px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 15px;
+            border-radius: 30px;
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            background: rgba(14, 165, 233, 0.09);
+            color: var(--primary-light);
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .hero-label i {
+            color: var(--secondary);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 8vw, 5.7rem);
+            font-weight: 800;
+            letter-spacing: -3px;
+            line-height: 1.08;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            display: block;
+            background: linear-gradient(100deg, #60A5FA, #0EA5E9);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-role {
+            font-size: clamp(1.1rem, 3vw, 1.45rem);
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .hero-location {
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        .hero-location i {
+            color: var(--secondary);
+            margin-right: 7px;
+        }
+
+        .hero-description {
+            font-size: clamp(1.2rem, 3vw, 1.6rem);
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 35px;
+        }
+
+        .hero-description span {
+            color: var(--secondary);
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+        }
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 23px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: transform 0.25s, background 0.25s, box-shadow 0.25s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(110deg, var(--primary), #1679DC);
+            color: #FFFFFF;
+            box-shadow: 0 8px 22px rgba(37, 99, 235, 0.22);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 12px 28px rgba(37, 99, 235, 0.35);
+        }
+
+        .btn-outline {
+            border-color: var(--border);
+            color: var(--text);
+            background: var(--card);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--secondary);
+            background: var(--card-hover);
+        }
+
+        .hero-decoration {
+            position: absolute;
+            right: -100px;
+            bottom: -170px;
+            width: 500px;
+            height: 500px;
+            border: 1px solid rgba(14, 165, 233, 0.10);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-decoration::before,
+        .hero-decoration::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(37, 99, 235, 0.12);
+            border-radius: 50%;
+        }
+
+        .hero-decoration::before {
+            inset: 50px;
+        }
+
+        .hero-decoration::after {
+            inset: 100px;
+        }
+
+        /* =====================================
+           SOBRE MIM
+        ===================================== */
+
+        .about-card {
+            max-width: 850px;
+            margin: 0 auto;
+            background: var(--card);
+            padding: 38px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .about-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            border-radius: 20px 0 0 20px;
+            background: linear-gradient(var(--primary), var(--secondary));
+        }
+
+        .about-card p {
+            font-size: 1.02rem;
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+        }
+
+        .about-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .about-highlight {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        /* =====================================
+           HABILIDADES
+        ===================================== */
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .skill-card {
+            background: var(--card);
+            padding: 30px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-6px);
+            background: var(--card-hover);
+        }
+
+        .skill-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 22px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .skill-card h3 i {
+            color: var(--secondary);
+            font-size: 1.25rem;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            padding: 8px 14px;
+            border-radius: 9px;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .tag-blue {
+            color: #BFDBFE;
+            background: rgba(37, 99, 235, 0.23);
+            border: 1px solid rgba(96, 165, 250, 0.3);
+        }
+
+        .tag-cyan {
+            color: #A5F3FC;
+            background: rgba(14, 165, 233, 0.16);
+            border: 1px solid rgba(14, 165, 233, 0.28);
+        }
+
+        [data-theme="light"] .tag-blue {
+            color: #1D4ED8;
+            background: #DBEAFE;
+        }
+
+        [data-theme="light"] .tag-cyan {
+            color: #075985;
+            background: #CFFAFE;
+        }
+
+        /* =====================================
+           PROJETOS
+        ===================================== */
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 28px;
+        }
+
+        .project-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+        }
+
+        .project-image {
+            height: 240px;
+            overflow: hidden;
+            background: var(--bg-secondary);
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.4s;
+        }
+
+        .project-card:hover .project-image img {
+            transform: scale(1.04);
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        .project-content h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+        }
+
+        .project-content p {
+            font-size: 0.93rem;
+            color: var(--text-secondary);
+            margin-bottom: 18px;
+        }
+
+        .project-content .tags {
+            margin-bottom: 23px;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--primary-light);
+            font-size: 0.9rem;
+            font-weight: 700;
+            transition: gap 0.2s;
+        }
+
+        .project-link:hover {
+            gap: 15px;
+            color: var(--secondary);
+        }
+
+        /* =====================================
+           FORMAÇÃO
+        ===================================== */
+
+        .education-card {
+            max-width: 750px;
+            margin: 0 auto;
+            display: flex;
+            align-items: flex-start;
+            gap: 22px;
+            padding: 30px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .education-icon {
+            flex-shrink: 0;
+            width: 55px;
+            height: 55px;
+            display: grid;
+            place-items: center;
+            background: rgba(37, 99, 235, 0.18);
+            color: var(--primary-light);
+            border-radius: 15px;
+            font-size: 1.4rem;
+        }
+
+        .education-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+        }
+
+        .education-card p {
+            color: var(--text-secondary);
+            font-size: 0.93rem;
+        }
+
+        /* =====================================
+           CONTATO
+        ===================================== */
+
+        .contact-box {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 45px 30px;
+            border-radius: 25px;
+            background:
+                radial-gradient(circle at 100% 0%, rgba(14, 165, 233, 0.18), transparent 45%),
+                var(--card);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .contact-box h3 {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            margin-bottom: 12px;
+        }
+
+        .contact-box > p {
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 30px;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 18px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--bg-secondary);
+            color: var(--text);
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .contact-link i {
+            color: var(--secondary);
+            font-size: 1.15rem;
+        }
+
+        .contact-link:hover {
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        /* =====================================
+           RODAPÉ
+        ===================================== */
+
+        .footer {
+            padding: 28px 0;
+            border-top: 1px solid var(--border);
+            background: var(--bg);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .footer p {
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        .back-top {
+            color: var(--primary-light);
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .back-top:hover {
+            color: var(--secondary);
+        }
+
+        /* =====================================
+           ANIMAÇÕES
+        ===================================== */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =====================================
+           RESPONSIVIDADE
+        ===================================== */
+
+        @media (max-width: 900px) {
+            .nav-links {
+                gap: 14px;
+            }
+
+            .nav-links a {
+                font-size: 0.78rem;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .navbar {
+                min-height: 70px;
+            }
+
+            .menu-toggle {
+                display: grid;
+            }
+
+            .nav-right {
+                gap: 10px;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                padding: 25px 5%;
+                background: var(--bg-secondary);
+                border-bottom: 1px solid var(--border);
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-links li:last-child {
+                border-bottom: none;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 12px 0;
+                font-size: 0.95rem;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 145px 0 100px;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+
+            .skills-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 75px 0;
+            }
+
+            .about-card {
+                padding: 28px;
+            }
+
+            .project-image {
+                height: 220px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                width: 90%;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+            }
+
+            .skill-card {
+                padding: 25px;
+            }
+
+            .education-card {
+                padding: 23px;
+                gap: 15px;
+            }
+
+            .contact-box {
+                padding: 35px 20px;
+            }
+
+            .contact-links {
+                flex-direction: column;
+            }
+
+            .contact-link {
+                justify-content: center;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* =====================================
+           ACESSIBILIDADE: MOVIMENTO REDUZIDO
+        ===================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- MENU FIXO -->
+    <header class="header">
+        <nav class="navbar container" aria-label="Menu principal">
+
+            <a href="#inicio" class="logo">
+                ANDERSON<span>.</span>
+            </a>
+
+            <div class="nav-right">
+
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#sobre">Sobre mim</a></li>
+                    <li><a href="#habilidades">Habilidades</a></li>
+                    <li><a href="#projetos">Projetos</a></li>
+                    <li><a href="#formacao">Formação</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+
+                <button class="icon-button" id="themeToggle"
+                    type="button" aria-label="Alternar tema claro e escuro"
+                    title="Alternar tema">
+                    <i class="fa-solid fa-sun" id="themeIcon"></i>
+                </button>
+
+                <button class="icon-button menu-toggle" id="menuToggle"
+                    type="button" aria-label="Abrir menu"
+                    aria-expanded="false" aria-controls="navLinks">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero" id="inicio">
+            <div class="container">
+                <div class="hero-content reveal">
+
+                    <div class="hero-label">
+                        <i class="fa-solid fa-circle-check"></i>
+                        Portfólio profissional
+                    </div>
+
+                    <h1>
+                        ANDERSON
+                        <span>TENORIO</span>
+                    </h1>
+
+                    <p class="hero-role">
+                        Supervisor | Engenheiro Mecânico
+                    </p>
+
+                    <p class="hero-location">
+                        <i class="fa-solid fa-location-dot"></i>
+                        Campinas, São Paulo
+                    </p>
+
+                    <p class="hero-description">
+                        Transformo dados em <span>decisões claras.</span>
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a href="#projetos" class="btn btn-primary">
+                            <i class="fa-solid fa-folder-open"></i>
+                            Ver projetos
+                        </a>
+
+                        <a href="#contato" class="btn btn-outline">
+                            <i class="fa-solid fa-envelope"></i>
+                            Fale comigo
+                        </a>
+
+                        <a href="curriculo.pdf" download class="btn btn-outline">
+                            <i class="fa-solid fa-download"></i>
+                            Baixar currículo
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-decoration" aria-hidden="true"></div>
+        </section>
+
+        <!-- SOBRE MIM -->
+        <section class="section" id="sobre">
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <h2>Sobre mim</h2>
+                    <p>Conheça um pouco da minha trajetória profissional.</p>
+                </div>
+
+                <div class="about-card reveal">
+
+                    <p>
+                        Sou <span class="about-highlight">engenheiro mecânico</span>,
+                        com atuação profissional na área metalúrgica e experiência
+                        em atividades de supervisão.
+                    </p>
+
+                    <p>
+                        Utilizo ferramentas como
+                        <span class="about-highlight">Excel e Power BI</span>
+                        para organizar informações relacionadas à manutenção,
+                        estruturar dados e facilitar a visualização de indicadores.
+                    </p>
+
+                    <p>
+                        Busco integrar o conhecimento técnico da engenharia e
+                        da indústria à análise de dados, contribuindo para uma
+                        gestão mais organizada e decisões mais claras.
+                    </p>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- HABILIDADES -->
+        <section class="section" id="habilidades">
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <h2>Habilidades</h2>
+                    <p>Ferramentas e competências profissionais.</p>
+                </div>
+
+                <div class="skills-grid">
+
+                    <article class="skill-card reveal">
+                        <h3>
+                            <i class="fa-solid fa-laptop-code"></i>
+                            Ferramentas e tecnologia
+                        </h3>
+
+                        <div class="tags">
+                            <span class="tag tag-blue">Power BI</span>
+                            <span class="tag tag-blue">Excel</span>
+                        </div>
+                    </article>
+
+                    <article class="skill-card reveal">
+                        <h3>
+                            <i class="fa-solid fa-users"></i>
+                            Competências profissionais
+                        </h3>
+
+                        <div class="tags">
+                            <span class="tag tag-cyan">Trabalho em equipe</span>
+                            <span class="tag tag-cyan">Supervisão</span>
+                            <span class="tag tag-cyan">Área metalúrgica</span>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJETOS -->
+        <section class="section" id="projetos">
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <h2>Meus projetos</h2>
+                    <p>Projetos desenvolvidos com foco em organização e visualização de dados.</p>
+                </div>
+
+                <div class="projects-grid">
+
+                    <article class="project-card reveal">
+
+                        <div class="project-image">
+                            <img
+                                src="img/Condominio.png"
+                                alt="Imagem de apresentação do Dashboard de controle de condomínio"
+                                loading="lazy"
+                            >
+                        </div>
+
+                        <div class="project-content">
+
+                            <h3>Dashboard Condomínio</h3>
+
+                            <p>
+                                Dashboard de controle de um condomínio,
+                                desenvolvido para organizar informações e
+                                facilitar o acompanhamento dos dados.
+                            </p>
+
+                            <div class="tags">
+                                <span class="tag tag-blue">Power BI</span>
+                            </div>
+
+                            <a
+                                href="https://bit.ly/4AfuUJE"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="project-link"
+                                aria-label="Ver projeto Dashboard Condomínio em nova aba"
+                            >
+                                Ver projeto
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- FORMAÇÃO -->
+        <section class="section" id="formacao">
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <h2>Formação</h2>
+                    <p>Minha formação acadêmica e profissional.</p>
+                </div>
+
+                <article class="education-card reveal">
+
+                    <div class="education-icon">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+
+                    <div>
+                        <h3>Engenharia Mecânica</h3>
+
+                        <p>
+                            Instituição: [NOME DA INSTITUIÇÃO]
+                        </p>
+
+                        <p>
+                            Conclusão: [ANO DE CONCLUSÃO]
+                        </p>
+
+                        <p>
+                            Formação complementar: [PREENCHER, SE HOUVER]
+                        </p>
+                    </div>
+
+                </article>
+            </div>
+        </section>
+
+        <!-- CONTATO -->
+        <section class="section" id="contato">
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <h2>Contato</h2>
+                    <p>Vamos conversar?</p>
+                </div>
+
+                <div class="contact-box reveal">
+
+                    <h3>Vamos trocar ideias?</h3>
+
+                    <p>
+                        Estou aberto a oportunidades profissionais,
+                        conexões e novos desafios. Entre em contato!
+                    </p>
+
+                    <div class="contact-links">
+
+                        <!-- SUBSTITUA PELO SEU EMAIL -->
+                        <a
+                            href="mailto:[SEU-EMAIL]"
+                            class="contact-link"
+                            aria-label="Enviar e-mail"
+                        >
+                            <i class="fa-solid fa-envelope"></i>
+                            E-mail
+                        </a>
+
+                        <!-- SUBSTITUA PELO SEU LINKEDIN -->
+                        <a
+                            href="https://www.linkedin.com/in/[SEU-USUARIO]"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="contact-link"
+                            aria-label="Acessar LinkedIn em nova aba"
+                        >
+                            <i class="fa-brands fa-linkedin"></i>
+                            LinkedIn
+                        </a>
+
+                        <!-- SUBSTITUA PELO SEU WHATSAPP -->
+                        <a
+                            href="https://wa.me/[SEU-DDD-E-NUMERO]"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="contact-link"
+                            aria-label="Conversar pelo WhatsApp em nova aba"
+                        >
+                            <i class="fa-brands fa-whatsapp"></i>
+                            WhatsApp
+                        </a>
+
+                    </div>
+
+                    <a href="curriculo.pdf" download class="btn btn-primary">
+                        <i class="fa-solid fa-file-pdf"></i>
+                        Baixar currículo
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="footer">
+        <div class="container footer-content">
+
+            <p>© 2026 ANDERSON TENORIO</p>
+
+            <a href="#inicio" class="back-top">
+                Voltar ao topo
+                <i class="fa-solid fa-arrow-up"></i>
+            </a>
+
+        </div>
+    </footer>
+
+    <script>
+        // =====================================
+        // ALTERNÂNCIA DE TEMA
+        // =====================================
+
+        const themeToggle = document.getElementById("themeToggle");
+        const themeIcon = document.getElementById("themeIcon");
+
+        function applyTheme(theme) {
+            document.documentElement.setAttribute("data-theme", theme);
+
+            if (theme === "light") {
+                themeIcon.className = "fa-solid fa-moon";
+                themeToggle.setAttribute("aria-label", "Ativar tema escuro");
+            } else {
+                themeIcon.className = "fa-solid fa-sun";
+                themeToggle.setAttribute("aria-label", "Ativar tema claro");
+            }
+        }
+
+        const savedTheme = localStorage.getItem("portfolio-theme");
+
+        applyTheme(savedTheme === "light" ? "light" : "dark");
+
+        themeToggle.addEventListener("click", () => {
+            const currentTheme =
+                document.documentElement.getAttribute("data-theme");
+
+            const newTheme = currentTheme === "dark" ? "light" : "dark";
+
+            applyTheme(newTheme);
+
+            localStorage.setItem("portfolio-theme", newTheme);
+        });
+
+
+        // =====================================
+        // MENU MOBILE
+        // =====================================
+
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        function closeMenu() {
+            navLinks.classList.remove("active");
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute("aria-label", "Abrir menu");
+            menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+        }
+
+        menuToggle.addEventListener("click", () => {
+            const isOpen = navLinks.classList.toggle("active");
+
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen ? "Fechar menu" : "Abrir menu"
+            );
+
+            menuToggle.innerHTML = isOpen
+                ? '<i class="fa-solid fa-xmark"></i>'
+                : '<i class="fa-solid fa-bars"></i>';
+        });
+
+        document.querySelectorAll(".nav-links a").forEach(link => {
+            link.addEventListener("click", closeMenu);
+        });
+
+
+        // =====================================
+        // ANIMAÇÃO AO ROLAR A PÁGINA
+        // =====================================
+
+        const revealElements = document.querySelectorAll(".reveal");
+
+        const reduceMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        if (reduceMotion || !("IntersectionObserver" in window)) {
+            revealElements.forEach(element => {
+                element.classList.add("visible");
+            });
+        } else {
+            const observer = new IntersectionObserver(
+                (entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("visible");
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                },
+                {
+                    threshold: 0.12
+                }
+            );
+
+            revealElements.forEach(element => {
+                observer.observe(element);
+            });
+        }
+    </script>
+
+</body>
+</html>
